@@ -1,11 +1,53 @@
-# ✅ frontoffice
-
+# frontoffice
+ 
 - `npm create vite@latest frontoffice`
 - vider les fichiers inutiles
+ 
+## Styles globaux
+ 
+Deux fichiers CSS, dans `frontoffice/src/styles`, s'appliquent à tout le site :
+ 
+| Fichier | Rôle |
+| --- | --- |
+| [`reset.css`](frontoffice/src/styles/reset.css) | Retire les styles par défaut du navigateur : marges, puces des listes, soulignement des liens, police des champs et des boutons |
+| [`variables.css`](frontoffice/src/styles/variables.css) | Charte graphique : polices Google Fonts, couleurs, tailles, espacements, grille et bordures, puis styles de base de `body`, `h1`, `h2` et `h3` |
+ 
+Ils sont importés dans `frontoffice/src/main.tsx`, avant `App`, pour que les styles des composants passent après :
+ 
+```tsx
+import "./styles/reset.css";
+import "./styles/variables.css";
+import App from "./App.tsx";
+```
+ 
+L'ordre compte : `variables.css` vient après `reset.css`, car il redéfinit l'interligne du `body`.
+ 
+Dans les composants, utiliser les variables plutôt que des valeurs écrites en dur, et de préférence les couleurs par rôle (`--color-primary`) plutôt que par teinte (`--color-blue`) :
+ 
+```css
+.button {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  color: var(--color-white);
+  background-color: var(--color-primary);
+}
+ 
+.button:hover {
+  background-color: var(--color-primary-hover);
+}
+```
+ 
+Les tailles de titres et la grille s'adaptent à l'écran :
+ 
+| Écran | Largeur | Colonnes | Marges | `h1` |
+| --- | --- | --- | --- | --- |
+| Bureau | à partir de 1200 px | 12 | 120 px | 56 px |
+| Tablette | de 768 à 1199 px | 12 | 40 px | 56 px |
+| Mobile | moins de 768 px | 4 | 20 px | 40 px |
 
 [# backoffice]
 
-# ✅ api
+# api
 
 - `git clone git@github.com:LoicBrassart/dwwm-ts-backend-express-template.git api`
 - supprimer `api/.git`
@@ -175,3 +217,136 @@ erDiagram
 - `NUMERIC(6,2)` pour les prix : montant exact, sans erreur d'arrondi.
 - `VARCHAR(n)` quand une longueur maximale a du sens (nom, email), `TEXT` pour les contenus longs (article, bio, message).
 - `password_hash` : seul le hash bcrypt est stocké, jamais le mot de passe en clair.
+
+# Conception
+ 
+## Zoning
+ 
+Organisation des grandes zones de chaque page : [`docs/zoning`](docs/zoning)
+ 
+<!-- images du zoning ici -->
+ 
+## Wireframes
+ 
+Structure détaillée des pages, sans les couleurs ni les visuels : [`docs/wireframe`](docs/wireframe)
+ 
+<!-- images des wireframes ici -->
+ 
+## Charte graphique
+ 
+Maquettée sur Penpot : [`docs/graphic_charter`](docs/graphic_charter)
+ 
+<!-- images de la charte ici -->
+ 
+| Élément | Valeur | Utilisation |
+| --- | --- | --- |
+| Bleu veste | `#1f3f94` | Boutons, liens, sambo sportif |
+| Rouge veste | `#c3272b` | Logo, sambo combat, suppression |
+| Nuit | `#121a2e` | Titres et textes |
+| Gris fond | `#f3f5f9` | Fond de section |
+| Blanc | `#ffffff` | Fond de page |
+| Barlow Condensed | 600, 700 | Titres |
+| Barlow | 400, 500, 600 | Textes |
+ 
+Les couleurs, tailles et espacements sont définis dans [`variables.css`](frontoffice/src/styles/variables.css).
+ 
+# Structure du projet
+ 
+```
+p3-g5-sambo/
+├── api/            API Express et TypeScript
+├── data/           script SQL de la base (tables et données de test)
+├── docs/           zoning, wireframes et charte graphique
+├── frontoffice/    site React, Vite et TypeScript
+└── readme.md
+```
+ 
+# Installation
+ 
+## Prérequis
+ 
+- Node.js et npm
+- PostgreSQL (développé avec la version 17)
+- Git
+ 
+## 1. Récupérer le projet
+ 
+```bash
+git clone git@github.com:SIMPLON-DIST-DWWM-P1-198863/p3-g5-sambo.git
+cd p3-g5-sambo
+```
+ 
+## 2. Créer la base de données
+ 
+Se connecter avec l'administrateur PostgreSQL :
+ 
+```bash
+psql -U postgres
+```
+ 
+Puis créer l'utilisateur et la base (`\password` demande le mot de passe à choisir) :
+ 
+```sql
+CREATE ROLE sambo_club_user WITH LOGIN;
+\password sambo_club_user
+CREATE DATABASE sambo_club OWNER sambo_club_user;
+\q
+```
+ 
+Créer les tables et insérer les données de test, depuis la racine du projet :
+ 
+```bash
+psql -U sambo_club_user -d sambo_club -v ON_ERROR_STOP=1 -1 -f data/schema.sql
+```
+ 
+Sous Windows, définir d'abord l'encodage pour éviter les problèmes d'accents :
+ 
+- PowerShell : `$env:PGCLIENTENCODING = "UTF8"`
+- Git Bash : `export PGCLIENTENCODING=UTF8`
+ 
+>  `schema.sql` supprime puis recrée toutes les tables : le relancer efface les données existantes.
+ 
+## 3. Lancer l'API
+ 
+```bash
+cd api
+npm install
+```
+ 
+Copier `.env.sample` vers `.env`, puis renseigner `DB_PASSWORD` :
+ 
+| Variable | Valeur en local |
+| --- | --- |
+| `API_PORT` | `3000` |
+| `DB_HOST` | `localhost` |
+| `DB_PORT` | `5432` |
+| `DB_DATABASE` | `sambo_club` |
+| `DB_USER` | `sambo_club_user` |
+| `DB_PASSWORD` | mot de passe choisi à l'étape 2 |
+ 
+```bash
+npx tsx src/index.ts
+```
+ 
+L'API répond sur http://localhost:3000.
+ 
+## 4. Lancer le site
+ 
+Dans un second terminal, depuis la racine du projet :
+ 
+```bash
+cd frontoffice
+npm install
+```
+ 
+Copier `.env.sample` vers `.env` :
+ 
+| Variable | Valeur en local |
+| --- | --- |
+| `VITE_API_URL` | `http://localhost:3000` |
+ 
+```bash
+npm run dev
+```
+ 
+Le site est accessible sur http://localhost:5173.
