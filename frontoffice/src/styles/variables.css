@@ -1,5 +1,6 @@
 /* =============================================================
    Club de Sambo - Variables CSS
+   Source : charte graphique v2 (Penpot)
    À importer en premier :  @import "./variables.css";
    ============================================================= */
 
@@ -131,4 +132,34 @@
     --grid-gutter: 16px;
     --grid-margin: 20px;
   }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  font-weight: var(--font-weight-bold);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-h1);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
 }
