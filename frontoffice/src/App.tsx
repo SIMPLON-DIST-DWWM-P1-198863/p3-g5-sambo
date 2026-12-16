@@ -1,5 +1,7 @@
+import HomePage from "./pages/HomePage";
+
 function App() {
-  return <>Welcome Home !</>;
+  return <HomePage />;
 }
 
 export default App;
