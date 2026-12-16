@@ -1,0 +1,134 @@
+/* =============================================================
+   Club de Sambo - Variables CSS
+   À importer en premier :  @import "./variables.css";
+   ============================================================= */
+
+/* Polices (Google Fonts) */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap");
+
+:root {
+  /* -----------------------------------------------------------
+     Couleurs - Marque
+     ----------------------------------------------------------- */
+  --color-blue: #1f3f94; /* Bleu veste : boutons, liens, sambo sportif */
+  --color-blue-dark: #152c6b; /* Bleu foncé : bouton survolé */
+  --color-blue-light: #e6ecf9; /* Bleu clair : fond d'étiquette */
+
+  --color-red: #c3272b; /* Rouge veste : logo, sambo combat, suppression */
+  --color-red-dark: #971a1f; /* Rouge foncé : texte d'erreur */
+  --color-red-light: #fbe9e8; /* Rouge clair : fond d'erreur */
+
+  /* -----------------------------------------------------------
+     Couleurs - Neutres
+     ----------------------------------------------------------- */
+  --color-night: #121a2e; /* Nuit : titres et textes */
+  --color-gray-text: #4d576b; /* Gris texte : texte secondaire */
+  --color-gray-border: #8390a6; /* Gris bordure : bord des champs */
+  --color-gray-line: #cdd4e0; /* Gris trait : séparateurs, bord des cartes */
+  --color-gray-bg: #f3f5f9; /* Gris fond : fond de section */
+  --color-white: #ffffff; /* Blanc : fond de page */
+
+  /* -----------------------------------------------------------
+     Couleurs - États
+     ----------------------------------------------------------- */
+  --color-success: #1c7348; /* Vert succès : texte de succès */
+  --color-success-light: #e3f3ea; /* Vert clair : fond de succès */
+
+  /* -----------------------------------------------------------
+     Couleurs - Rôles (à utiliser dans les composants)
+     ----------------------------------------------------------- */
+  --color-text: var(--color-night);
+  --color-text-muted: var(--color-gray-text);
+  --color-background: var(--color-white);
+  --color-surface: var(--color-gray-bg);
+  --color-primary: var(--color-blue);
+  --color-primary-hover: var(--color-blue-dark);
+  --color-danger: var(--color-red);
+  --color-error-text: var(--color-red-dark);
+  --color-error-bg: var(--color-red-light);
+  --color-sportif: var(--color-blue);
+  --color-combat: var(--color-red);
+  --color-disabled-bg: var(--color-gray-bg);
+  --color-disabled-text: var(--color-gray-border);
+
+  /* -----------------------------------------------------------
+     Typographie
+     ----------------------------------------------------------- */
+  --font-title: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", Arial, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Tailles (bureau) */
+  --font-size-h1: 56px;
+  --font-size-h2: 40px;
+  --font-size-h3: 26px;
+  --font-size-lead: 20px; /* Chapeau */
+  --font-size-body: 16px; /* Texte et texte fort */
+  --font-size-button: 15px; /* Bouton et label */
+  --font-size-small: 14px; /* Petit texte */
+
+  /* Interlignes */
+  --line-height-h1: 1.05;
+  --line-height-h2: 1.1;
+  --line-height-h3: 1.2;
+  --line-height-lead: 1.5;
+  --line-height-body: 1.6;
+  --line-height-button: 1.4;
+  --line-height-small: 1.45;
+
+  /* -----------------------------------------------------------
+     Espacements (multiples de 8 px, 4 px pour les détails)
+     ----------------------------------------------------------- */
+  --space-xs: 4px; /* Détail */
+  --space-sm: 8px; /* Icône et texte */
+  --space-md: 16px; /* Dans un bloc */
+  --space-lg: 24px; /* Entre cartes */
+  --space-xl: 40px; /* Entre groupes */
+  --space-2xl: 64px; /* Entre sections */
+
+  /* -----------------------------------------------------------
+     Grille
+     ----------------------------------------------------------- */
+  --container-max-width: 1440px;
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  --grid-margin: 120px;
+
+  /* -----------------------------------------------------------
+     Bordures, coins et focus (pas d'ombre dans la charte)
+     ----------------------------------------------------------- */
+  --radius: 4px;
+  --border-width: 1px;
+  --border-field: var(--border-width) solid var(--color-gray-border);
+  --border-card: var(--border-width) solid var(--color-gray-line);
+  --focus-ring: 2px solid var(--color-blue);
+  --focus-offset: 3px;
+  --shadow: none;
+}
+
+/* -------------------------------------------------------------
+   Tablette : de 768 à 1199 px
+   ------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  :root {
+    --grid-margin: 40px;
+  }
+}
+
+/* -------------------------------------------------------------
+   Mobile : moins de 768 px (390 px, 4 colonnes)
+   ------------------------------------------------------------- */
+@media (max-width: 767px) {
+  :root {
+    --font-size-h1: 40px;
+    --font-size-h2: 30px;
+    --font-size-h3: 22px;
+    --grid-columns: 4;
+    --grid-gutter: 16px;
+    --grid-margin: 20px;
+  }
+}
