@@ -1,0 +1,59 @@
+.training-card {
+  display: grid;
+  grid-template-columns: 90px 1fr auto auto 140px;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-card);
+  border-radius: var(--radius);
+}
+.training-start {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: var(--font-weight-bold);
+}
+.training-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+}
+.training-muted {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+.training-tags {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* Étiquettes */
+.tag {
+  padding: 2px 10px;
+  border-radius: var(--radius);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  background: var(--color-gray-bg);
+  color: var(--color-gray-text);
+}
+.tag-sportif {
+  background: var(--color-blue-light);
+  color: var(--color-blue);
+}
+.tag-combat {
+  background: var(--color-red-light);
+  color: var(--color-red-dark);
+}
+
+@media (max-width: 767px) {
+  .training-card {
+    grid-template-columns: auto 1fr;
+  }
+  .training-tags,
+  .training-card > p,
+  .training-card .btn {
+    grid-column: 1 / -1;
+  }
+}
