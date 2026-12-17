@@ -135,3 +135,15 @@
     padding: var(--space-xl) var(--grid-margin);
   }
 }
+
+/* ---------- Messages de chargement et d'erreur ---------- */
+.trainings-message {
+  margin-top: var(--space-lg);
+  color: var(--color-text-muted);
+}
+.trainings-error {
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+}
