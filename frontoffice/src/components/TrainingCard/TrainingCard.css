@@ -47,6 +47,11 @@
   color: var(--color-red-dark);
 }
 
+.tage-defense {
+  background: var(--color-green-light);
+  color: var(--color-green-dark);
+}
+
 @media (max-width: 767px) {
   .training-card {
     grid-template-columns: auto 1fr;

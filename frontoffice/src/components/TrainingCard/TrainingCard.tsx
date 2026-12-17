@@ -6,6 +6,14 @@ type TrainingCardProps = {
   onReserve: (training: Training) => void;
 };
 
+// Un libellé pour chaque discipline du type Training.
+// Si une discipline manque ici, TypeScript affiche une erreur.
+const disciplineLabels: Record<Training["discipline"], string> = {
+  sportif: "Sportif",
+  combat: "Combat",
+  defense: "Défense",
+};
+
 const formatHour = (date: string): string =>
   new Date(date)
     .toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
@@ -37,7 +45,7 @@ function TrainingCard({ training, onReserve }: TrainingCardProps) {
 
       <div className="training-tags">
         <span className={`tag tag-${discipline}`}>
-          {discipline === "sportif" ? "Sportif" : "Combat"}
+          {disciplineLabels[discipline]}
         </span>
         <span className="tag">{level}</span>
       </div>

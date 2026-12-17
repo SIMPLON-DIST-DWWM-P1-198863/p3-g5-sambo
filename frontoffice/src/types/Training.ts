@@ -1,7 +1,7 @@
 export type Training = {
   id: number;
   title: string;
-  discipline: "sportif" | "combat";
+  discipline: "sportif" | "combat" | "defense";
   level: string;
   start_at: string;
   end_at: string;
