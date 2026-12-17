@@ -40,7 +40,7 @@ CREATE TABLE users (
     role            VARCHAR(10)   NOT NULL DEFAULT 'member'
                     CHECK (role IN ('member', 'admin')),
     discipline      VARCHAR(10)
-                    CHECK (discipline IN ('sportif', 'combat')),
+                    CHECK (discipline IN ('sportif', 'combat', 'defense')),
     weight_category VARCHAR(10),
     created_at      TIMESTAMP     NOT NULL DEFAULT NOW(),
     plan_id         INT           REFERENCES plans(id) ON DELETE SET NULL
@@ -66,7 +66,7 @@ CREATE TABLE trainings (
     id          SERIAL        PRIMARY KEY,
     title       VARCHAR(100)  NOT NULL,
     discipline  VARCHAR(10)   NOT NULL
-                CHECK (discipline IN ('sportif', 'combat')),
+                CHECK (discipline IN ('sportif', 'combat', 'defense')),
     start_at    TIMESTAMP     NOT NULL,
     end_at      TIMESTAMP     NOT NULL,
     capacity    SMALLINT      NOT NULL CHECK (capacity > 0),
